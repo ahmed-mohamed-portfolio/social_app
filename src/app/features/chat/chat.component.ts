@@ -10,7 +10,7 @@ import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SendMessageService } from './services/send-message.service';
 import { ElementRef, viewChild } from '@angular/core';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import { Subscription, finalize } from 'rxjs';
 import { CheckStatusService } from './services/check-status.service';

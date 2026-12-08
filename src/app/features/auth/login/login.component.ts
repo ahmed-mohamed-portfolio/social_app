@@ -7,7 +7,7 @@ import { InputComponent } from '../../../shared/components/input/input.component
 import { Subscription } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { isPlatformBrowser } from '@angular/common';
-import { environment } from '../../../../environments/environment.development';
+import { environment } from '../../../../environments/environment';
 import { FcmService } from '../../../core/services/fcm.service';
 
 

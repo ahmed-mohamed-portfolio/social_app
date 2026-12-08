@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../../environments/environment.development';
+import { environment } from '../../../../../environments/environment';
 import { addComment } from '../../../../core/interfaces/comment';
 import { CreateCommentRes } from '../../s-post/interfaces/create-comment-res';
 import { EditCommentRes } from '../interfaces/edit-comment-res';

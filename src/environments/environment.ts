@@ -1,5 +1,3 @@
 export const environment = {
-
-baseUrl:"https://Real Link"
-
+  baseUrl: 'https://socialmedia-backend-l68c.onrender.com',
 };

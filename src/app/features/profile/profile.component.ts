@@ -11,7 +11,7 @@ import { SkeletonCardComponent } from "../../shared/components/skeleton-card/ske
 import { CreatePostComponent } from "../../shared/components/create-post/create-post.component";
 import { initFlowbite } from 'flowbite';
 import { NavbarComponent } from "../../core/layouts/main-layout/components/navbar/navbar.component";
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { take } from 'rxjs';
 

@@ -5,7 +5,7 @@ import { initFlowbite } from 'flowbite';
 import { RouterLink } from "@angular/router";
 import { IUser } from '../../../../interfaces/user-info';
 import { SocketService } from '../../../../socket/socket.service';
-import { environment } from '../../../../../../environments/environment.development';
+import { environment } from '../../../../../../environments/environment';
 import { CookieService } from 'ngx-cookie-service';
 import { jwtDecode } from 'jwt-decode';
 import { JwtUserPayload } from '../../../../interfaces/jwt-user-payload';

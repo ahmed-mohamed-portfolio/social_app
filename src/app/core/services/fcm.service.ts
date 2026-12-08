@@ -3,7 +3,7 @@ import { initializeApp } from 'firebase/app';
 import { getMessaging, getToken, isSupported, Messaging, onMessage } from 'firebase/messaging';
 import { firebaseConfig, firebaseVapidKey } from './../../firebase-config';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',

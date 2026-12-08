@@ -7,7 +7,7 @@ import { Comments, Doc } from '../../../core/interfaces/posts';
 import { DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommentService } from './services/comment.service';
-import { environment } from '../../../../environments/environment.development';
+import { environment } from '../../../../environments/environment';
 import { RouterLink } from '@angular/router';
 
 @Component({

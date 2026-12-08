@@ -1,6 +1,5 @@
 
-import { Injectable, inject } from '@angular/core';
-import { CookieService } from 'ngx-cookie-service';
+import { Injectable } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -12,18 +11,21 @@ import { SocketEvents } from './socket-events';
 
 export class SocketService {
 
-    private readonly cookieService = inject(CookieService);
-
     private readonly socket: Socket = io(environment.baseUrl, {
         autoConnect: false,
         withCredentials: true,
         reconnection: true,
 
-        auth: (callback) => {
-            callback({
-                authorization: this.cookieService.get('accessToken')
-            });
-        }
+
+
+        //i dont need to do that because          withCredentials: true,
+        // send coocies to backend
+
+        // auth: (callback) => {
+        //     callback({
+        //         authorization: this.cookieService.get('accessToken')
+        //     });
+        // }
     });
 
     constructor() {
@@ -56,8 +58,6 @@ export class SocketService {
 
         if (!this.socket.connected) {
             this.socket.connect();
-
-            console.log("connected");
 
         }
     }

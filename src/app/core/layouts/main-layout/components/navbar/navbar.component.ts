@@ -6,9 +6,6 @@ import { RouterLink } from "@angular/router";
 import { IUser } from '../../../../interfaces/user-info';
 import { SocketService } from '../../../../socket/socket.service';
 import { environment } from '../../../../../../environments/environment';
-import { CookieService } from 'ngx-cookie-service';
-import { jwtDecode } from 'jwt-decode';
-import { JwtUserPayload } from '../../../../interfaces/jwt-user-payload';
 
 
 
@@ -27,12 +24,7 @@ export class NavbarComponent implements OnInit, AfterViewInit {
   userInfo: WritableSignal<IUser> = signal({} as IUser)
   backendUrlStatic: string = `${environment.baseUrl}/uploads/`
 
-  private readonly cookieService = inject(CookieService);
-  protected decoded: JwtUserPayload = {} as JwtUserPayload
-
   ngOnInit(): void {
-    this.socketService.connect();
-
     this.getProfileInfos()
   }
 
@@ -45,15 +37,12 @@ export class NavbarComponent implements OnInit, AfterViewInit {
   getProfileInfos() {
 
 
-    this.decoded = jwtDecode(this.cookieService.get('accessToken'));
-
-
-    this.profileDataService.getProfileData(this.decoded.id).subscribe({
+    this.profileDataService.getCurrentUserProfile().subscribe({
       next: (res) => {
-        console.log("======", res, '======');
         this.userInfo.set(res.data)
         localStorage.setItem('id', res.data._id)
         localStorage.setItem('provider', res.data.provider.toString())
+        this.socketService.connect();
 
 
 

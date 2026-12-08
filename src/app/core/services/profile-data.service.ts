@@ -10,6 +10,12 @@ import { UserInfo } from '../interfaces/user-info';
 export class ProfileDataService {
   private readonly http = inject(HttpClient)
 
+  getCurrentUserProfile(): Observable<UserInfo> {
+    return this.http.get<UserInfo>(environment.baseUrl + '/users/me', {
+      withCredentials: true
+    })
+  }
+
   getProfileData(id: string): Observable<UserInfo> {
     return this.http.get<UserInfo>(environment.baseUrl + `/users/get-user-profile/${id}`)
   }

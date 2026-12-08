@@ -39,6 +39,12 @@ backend cookies for HTTPS and cross-site use where required. If using Google
 sign-in, add the deployed frontend origin to the OAuth client's authorized
 JavaScript origins.
 
+The navbar loads the signed-in user's profile from `GET /users/me` using the
+backend session cookie. The Socket.IO server must also authenticate the
+`accessToken` cookie from its handshake request. Deploy these backend changes
+before deploying the frontend; frontend JavaScript cannot read cookies belonging
+to the separate backend domain.
+
 ## Development server
 
 To start a local development server, run:

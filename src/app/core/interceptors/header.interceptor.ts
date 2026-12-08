@@ -4,18 +4,17 @@ import { CookieService } from 'ngx-cookie-service';
 import { environment } from '../../../environments/environment';
 
 export const headerInterceptor: HttpInterceptorFn = (req, next) => {
-  const cookieService = inject(CookieService);
 
-  if (cookieService.check('accessToken') && req.url.startsWith(environment.baseUrl)) {
-    req = req.clone(
-      {
-        // setHeaders: { authorization: 'Bearer' + cookieService.get('accessToken') }
 
-        //withCredentials: true ==> mean Browser, send the backend cookies with the request.
-        withCredentials: true
 
-      }
-    )
+  const isBackendRequest =
+    req.url === environment.baseUrl ||
+    req.url.startsWith(environment.baseUrl + '/');
+
+  if (isBackendRequest) {
+    req = req.clone({
+      withCredentials: true
+    });
   }
 
 

@@ -2,7 +2,7 @@
 
 Social media frontend built with Angular 20, featuring posts, profiles, real-time chat, Google sign-in, and Firebase push notifications. The backend is a separate service and is not included in this repository.
 
-[Live app](https://social-app-a0mn.onrender.com) · [Backend](https://socialmedia-backend-5c5o.onrender.com)
+[Live app](https://social-app-q7jk.onrender.com) · [Backend](https://socialmedia-backend-5c5o.onrender.com)
 
 ## Features
 
